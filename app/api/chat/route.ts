@@ -44,12 +44,9 @@ export const maxDuration = 30;
 
 export async function POST(request: Request) {
   try {
-    const { messages, botType, isPremium, selectedModel }: {
-      messages: UIMessage[];
-      botType: string;
-      isPremium: boolean;
-      selectedModel?: string;
-    } = await request.json();
+    const body = await request.json();
+    console.log("RECEIVED BODY:", body);
+    const { messages, botType, isPremium, selectedModel } = body;
 
     const modelMessages = await convertToModelMessages(messages);
 
@@ -60,8 +57,8 @@ export async function POST(request: Request) {
     });
 
     return result.toUIMessageStreamResponse();
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error:", error);
-    return new Response(JSON.stringify({ error: "Something went wrong" }), { status: 500 });
+    return new Response(JSON.stringify({ error: error.message || "Something went wrong", stack: error.stack }), { status: 500 });
   }
 }
