@@ -207,14 +207,14 @@ function ChatBotInner() {
         <header className="border-b bg-card px-6 py-4 shrink-0">
           <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <button
+                {/* <button
                   type="button"
                   onClick={() => setIsSidebarCollapsed((v) => !v)}
                   className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-2.5 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
                 >
                   {isSidebarCollapsed ? <PanelLeftOpenIcon className="size-3.5" /> : <PanelLeftCloseIcon className="size-3.5" />}
                   Chats
-                </button>
+                </button> */}
                 <button
                   type="button"
                   onClick={() => router.push("/")}
