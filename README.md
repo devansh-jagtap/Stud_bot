@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stud Bot
 
-## Getting Started
+Stud Bot is a multi-assistant AI chat app built with Next.js.  
+It provides focused chat modes (educational, coding, work, content, image, and video), provider/model switching, and local chat history.
 
-First, run the development server:
+## Features
+
+- Multiple assistant modes from the landing flow
+- Chat UI with streaming responses using `@ai-sdk/react`
+- Free/Premium model selection per assistant type
+- Provider routing for Google, Groq, OpenRouter, Cerebras, and AI Gateway
+- Local session persistence and sidebar chat history
+- App Router API routes for chat and model listing
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS
+- Vercel AI SDK (`ai`, `@ai-sdk/*`)
+- shadcn/ui style component primitives
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a `.env.local` file in the project root and set:
+
+```bash
+GROQ_API_KEY=
+OPENROUTER_API_KEY=
+CEREBRAS_API_KEY=
+NVIDIA_API_KEY=
+```
+
+> Keep these values private and never commit `.env.local`.
+
+## Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` – start local development server
+- `npm run build` – create production build
+- `npm run start` – run production server
+- `npm run lint` – run ESLint
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `/app` – routes and API endpoints
+  - `/app/page.tsx` – landing entry
+  - `/app/chatbot/page.tsx` – chat experience
+  - `/app/api/chat/route.ts` – chat streaming route
+  - `/app/api/models/route.ts` – model listing route
+- `/components` – UI building blocks and screens
+- `/lib/chat-history.ts` – localStorage-backed session helpers
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Chat history is stored in browser localStorage under `stud_bot_chat_sessions`.
+- Some premium models are listed in UI but require valid upstream provider access.
