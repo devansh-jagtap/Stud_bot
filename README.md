@@ -1,4 +1,4 @@
-# Stud Bot
+# Lumen
 
 Stud Bot is a multi-assistant AI chat app built with Next.js.  
 It provides focused chat modes (educational, coding, work, content, image, and video), provider/model switching, and local chat history.
