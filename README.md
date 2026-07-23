@@ -1,6 +1,6 @@
 # Lumen
 
-Stud Bot is a multi-assistant AI chat app built with Next.js.  
+Lumen is a multi-assistant AI chat app built with Next.js.  
 It provides focused chat modes (educational, coding, work, content, image, and video), provider/model switching, and local chat history.
 
 ## Features
@@ -51,23 +51,6 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
-
-## Scripts
-
-- `npm run dev` – start local development server
-- `npm run build` – create production build
-- `npm run start` – run production server
-- `npm run lint` – run ESLint
-
-## Project Structure
-
-- `/app` – routes and API endpoints
-  - `/app/page.tsx` – landing entry
-  - `/app/chatbot/page.tsx` – chat experience
-  - `/app/api/chat/route.ts` – chat streaming route
-  - `/app/api/models/route.ts` – model listing route
-- `/components` – UI building blocks and screens
-- `/lib/chat-history.ts` – localStorage-backed session helpers
 
 ## Notes
 
