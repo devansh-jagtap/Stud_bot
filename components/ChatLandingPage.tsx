@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Show, SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
 import {
   GraduationCap, Code2, ImageIcon, Briefcase,
-  PenLine, Video, Sparkles, ArrowRight,
+  PenLine, Video, Sparkles, ArrowRight, LogIn,
 } from "lucide-react";
 
 type ChatType = {
@@ -28,15 +29,25 @@ export default function ChatLandingPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const active = CHAT_TYPES.find((t) => t.id === selected) ?? null;
   const router = useRouter();
+  const { isSignedIn } = useAuth();
+
+  const chatPath = (id: string) => `/chatbot?bot=${id}`;
+  const signInPath = (id: string) => `/sign-in?redirect_url=${encodeURIComponent(chatPath(id))}`;
+  const goToChatType = (id: string) => {
+    if (!isSignedIn) {
+      router.push(signInPath(id));
+      return;
+    }
+
+    setSelected(id);
+  };
 
   return (
     <main className="relative min-h-screen bg-[#ffffff] text-neutral-900">
 
       <div className="relative mx-auto max-w-6xl px-8 pb-40 pt-5">
 
-        {/* Nav — logo left, links truly centered, sign in right */}
         <header className="mb-14 grid grid-cols-3 items-center">
-          {/* Left: logo */}
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-900 text-white">
               <Sparkles className="h-3.5 w-3.5" />
@@ -44,17 +55,28 @@ export default function ChatLandingPage() {
             <span className="text-sm font-semibold tracking-tight">Lumen</span>
           </div>
 
-          {/* Center: nav links */}
           <nav className="hidden sm:flex items-center justify-center gap-8 text-sm text-neutral-500">
             <a href="#" className="hover:text-neutral-900 transition-colors">Pricing</a>
             <a href="#" className="hover:text-neutral-900 transition-colors">Docs</a>
           </nav>
 
-          {/* Right: sign in */}
-          <div className="flex justify-end">
-            <button className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-semibold text-white hover:bg-neutral-700 transition-colors">
-              Sign in
-            </button>
+          <div className="flex items-center justify-end gap-3">
+            <Show when="signed-out">
+              <SignInButton mode="modal" fallbackRedirectUrl="/chatbot">
+                <button className="inline-flex h-9 items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-50 active:translate-y-px">
+                  <LogIn className="size-4" />
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal" fallbackRedirectUrl="/chatbot">
+                <button className="hidden h-9 rounded-full bg-neutral-900 px-4 text-sm font-semibold text-white transition hover:bg-neutral-700 active:translate-y-px sm:inline-flex sm:items-center">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
           </div>
         </header>
 
@@ -89,7 +111,7 @@ export default function ChatLandingPage() {
             return (
               <button
                 key={t.id}
-                onClick={() => setSelected(t.id)}
+                onClick={() => goToChatType(t.id)}
                 className={[
                   "group relative flex flex-col items-start rounded-2xl border p-5 text-left transition-all duration-150",
                   "hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.07)]",
@@ -123,9 +145,9 @@ export default function ChatLandingPage() {
           <div className="flex flex-col gap-4 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 Lumen. Built for focused AI conversations.</p>
             <div className="flex items-center gap-5">
-              <a href="/chatbot?bot=educational" className="transition-colors hover:text-neutral-900">Educational</a>
-              <a href="/chatbot?bot=coding" className="transition-colors hover:text-neutral-900">Coding</a>
-              <a href="/chatbot" className="transition-colors hover:text-neutral-900">Open chat</a>
+              <button onClick={() => goToChatType("educational")} className="transition-colors hover:text-neutral-900">Educational</button>
+              <button onClick={() => goToChatType("coding")} className="transition-colors hover:text-neutral-900">Coding</button>
+              <button onClick={() => goToChatType("educational")} className="transition-colors hover:text-neutral-900">Open chat</button>
             </div>
           </div>
         </footer>
@@ -139,7 +161,7 @@ export default function ChatLandingPage() {
         {active && (
           <button
             className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_40px_rgba(0,0,0,0.25)] transition hover:bg-neutral-700"
-            onClick={() => router.push(`/chatbot?bot=${active.id}`)}
+            onClick={() => router.push(chatPath(active.id))}
           >
             <Sparkles className="h-4 w-4" />
             Start {active.title} chat
